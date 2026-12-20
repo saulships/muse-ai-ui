@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. Versions use semantic versioning for the shipping API (`.muse-*` classes, CSS custom properties, reference docs and scripts); pre-1.0 minor versions may contain breaking changes. See the stability promise in `README.md`.
 
+## [Unreleased]
+
+### Fixed
+
+- `assets/demo-mobile.html`：建议胶囊文案由「就按这个安排来」改为「就按这个安排」（7字→6字），消除检查器对自带样板的 `BUTTON_LABEL_WARN`。
+- `assets/demo.html`：「查看所有预定任务」是 Muse 实测原文案（见 `references/components.md`、`references/mobile.md`），改为同行带理由的 `muse-check-ignore` 豁免，不再以警告形式静默通过。
+- `.github/workflows/pages.yml`：Pages 站点同时发布 `dist/`，`https://saulships.github.io/muse-ai-ui/dist/muse-ai-ui.min.css` 不再返回 404。
+
+### Added
+
+- `tests/test_self_check.py`：对 `assets/` 与 `index.html` 运行检查器并断言 error 与 warning 均为 0（带理由的行内豁免仍计入 `exempted`），防止自带样板再次偏离自身规则。
+
+### Notes
+
+- 标签 `v0.1.0` 仍指向迁移前的提交 `7153680`；`dist/` 内容未变，固定 tag 的 CDN 地址继续可用。下次发版时从 `main` 切 `v0.1.1`。
+
 ## [0.1.0] — 2026-12-19
 
 First tagged baseline of the trusted, testable `muse-ai-ui` reference.
