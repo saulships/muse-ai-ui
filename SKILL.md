@@ -113,6 +113,6 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 
 ## 仓库与许可
 
-- 仓库：`https://github.com/saul-dsh/muse-ai-ui`，完整目录说明与安装方式见 `README.md`。
+- 仓库：`https://github.com/saulships/muse-ai-ui`，完整目录说明与安装方式见 `README.md`。
 - 文档、CSS 与示例代码采用 MIT License（见 `LICENSE`）。
 - 非 Meta 官方项目；muse.ai 的名称、标识与界面设计相关权利归其权利人所有，仅用于学习、兼容实现与设计参考。

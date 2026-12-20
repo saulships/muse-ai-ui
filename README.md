@@ -4,16 +4,16 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2f7cf6?style=flat-square"></a>
-  <a href="https://saul-dsh.github.io/muse-ai-ui/"><img alt="Live demo" src="https://img.shields.io/badge/demo-GitHub%20Pages-22c55e?style=flat-square"></a>
+  <a href="https://saulships.github.io/muse-ai-ui/"><img alt="Live demo" src="https://img.shields.io/badge/demo-GitHub%20Pages-22c55e?style=flat-square"></a>
   <a href="SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-111827?style=flat-square"></a>
   <a href="references/windows-app.md#6-33-recheck"><img alt="Muse 6.33 key-diff review" src="https://img.shields.io/badge/Muse-6.33%20key--diff%20review-16a34a?style=flat-square"></a>
-  <a href="https://github.com/saul-dsh/muse-ai-ui/releases/tag/v0.1.0"><img alt="Release v0.1.0" src="https://img.shields.io/badge/release-v0.1.0-f59e0b?style=flat-square"></a>
+  <a href="https://github.com/saulships/muse-ai-ui/releases/tag/v0.1.0"><img alt="Release v0.1.0" src="https://img.shields.io/badge/release-v0.1.0-f59e0b?style=flat-square"></a>
   <a href="#support-scope"><img alt="Platforms" src="https://img.shields.io/badge/platform-Desktop%20%2B%20Mobile-0ea5e9?style=flat-square"></a>
 </p>
 
 <p align="center">
   <b>An unofficial, Muse-style UI specification, Agent Skill and CSS component kit.</b><br>
-  <a href="https://saul-dsh.github.io/muse-ai-ui/">Live preview</a> ·
+  <a href="https://saulships.github.io/muse-ai-ui/">Live preview</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#support-scope">Support scope</a> ·
   <a href="SKILL.md">SKILL.md</a> ·
@@ -49,7 +49,7 @@ This repository breaks down the **muse.ai** (Meta's personal AI assistant Muse) 
 
 ## Live preview and gallery
 
-**GitHub Pages gallery**: [https://saul-dsh.github.io/muse-ai-ui/](https://saul-dsh.github.io/muse-ai-ui/) — links to all three demos, token swatches and quick-start snippets. The demo files are also directly browsable:
+**GitHub Pages gallery**: [https://saulships.github.io/muse-ai-ui/](https://saulships.github.io/muse-ai-ui/) — links to all three demos, token swatches and quick-start snippets. The demo files are also directly browsable:
 
 - [`assets/demo.html`](assets/demo.html) — desktop three-column shell + Dock + bubbles + right panel
 - [`assets/demo-mobile.html`](assets/demo-mobile.html) — mobile main chat, 390×844
@@ -107,7 +107,7 @@ Measurement environment: 2026-12-15/16 Windows Chrome authenticated session + De
 Place the repository in your agent's user-level skills directory. Example for Claude Code:
 
 ```bash
-git clone https://github.com/saul-dsh/muse-ai-ui.git ~/.claude/skills/muse-ai-ui
+git clone https://github.com/saulships/muse-ai-ui.git ~/.claude/skills/muse-ai-ui
 ```
 
 Other skill-aware agents may use a different directory or trigger format; only Claude Code's path is documented here as an example. Once installed, describe the task directly:
@@ -128,7 +128,7 @@ Other skill-aware agents may use a different directory or trigger format; only C
 **Pinned CDN URL (do not use `@main` in production)**:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/saul-dsh/muse-ai-ui@v0.1.0/dist/muse-ai-ui.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/saulships/muse-ai-ui@v0.1.0/dist/muse-ai-ui.min.css">
 ```
 
 Replace `v0.1.0` with a released tag when upgrading; see [`CHANGELOG.md`](CHANGELOG.md). The readable combined bundle is `dist/muse-ai-ui.css`.

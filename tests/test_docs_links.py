@@ -94,7 +94,7 @@ class DocsConsistencyTests(unittest.TestCase):
         for text, label in ((en, "en"), (zh, "zh")):
             self.assertIn("<!-- TOKENS:core:start", text, label)
             self.assertIn("<!-- TOKENS:core:end", text, label)
-            self.assertIn("https://saul-dsh.github.io/muse-ai-ui/", text, label)
+            self.assertIn("https://saulships.github.io/muse-ai-ui/", text, label)
             self.assertIn("@v0.1.0", text, label)
             self.assertIn("NOTICE.md", text, label)
             self.assertIn("CONTRIBUTING.md", text, label)

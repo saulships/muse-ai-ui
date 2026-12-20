@@ -32,4 +32,4 @@ First tagged baseline of the trusted, testable `muse-ai-ui` reference.
 - No npm package is published; use tagged CDN paths (`@v0.1.0`) or clone a release tag.
 - Coverage gaps listed in `references/coverage.md` (settings sign-out confirmation, permission pickers, connector authorization, deep creation flows, image context menu, etc.) remain open.
 
-[0.1.0]: https://github.com/saul-dsh/muse-ai-ui/releases/tag/v0.1.0
+[0.1.0]: https://github.com/saulships/muse-ai-ui/releases/tag/v0.1.0

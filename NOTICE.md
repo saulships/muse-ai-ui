@@ -29,4 +29,4 @@ All dates, percentages, device names, assistant names and service domains writte
 
 ## Removal requests and contact
 
-If you are a rights holder and believe a portion of this repository exceeds reasonable reference use, please open an issue or contact the maintainer through the repository (`https://github.com/saul-dsh/muse-ai-ui`) so the material can be reviewed and removed or adjusted promptly. See also [`assets/NOTICE.md`](assets/NOTICE.md).
+If you are a rights holder and believe a portion of this repository exceeds reasonable reference use, please open an issue or contact the maintainer through the repository (`https://github.com/saulships/muse-ai-ui`) so the material can be reviewed and removed or adjusted promptly. See also [`assets/NOTICE.md`](assets/NOTICE.md).
