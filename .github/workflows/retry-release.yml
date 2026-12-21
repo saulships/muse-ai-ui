@@ -1,0 +1,60 @@
+name: Retry v0.1.1 release
+
+on:
+  push:
+    paths:
+      - .github/workflows/retry-release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply release changes
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, textwrap
+          wf = pathlib.Path(".github/workflows/apply-release.yml").read_text(encoding="utf-8")
+          i = wf.index("<<'PY'") + len("<<'PY'")
+          j = wf.index("\n          PY\n", i)
+          code = textwrap.dedent(wf[i:j])
+          exec(compile(code, "apply-release", "exec"), {})
+          PY
+          python3 scripts/sync_tokens.py --check
+          python3 scripts/build_dist.py --check
+          python3 scripts/check_content_rules.py assets/ index.html --json > /dev/null
+          python3 -m unittest discover -s tests
+      - name: Commit, tag, release and dispatch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/apply-release.yml .github/workflows/retry-release.yml
+          git add -A
+          git commit -m "docs: forbid non-essential helper copy; release v0.1.1"
+          git tag -a v0.1.1 -m "v0.1.1: no-helper-copy rule, demo fixes, Android notes, Pages dist"
+          {
+            git push origin HEAD:main
+            git push origin v0.1.1
+            printf '%s\n' '## v0.1.1' '' '- 新增「不放无用小字注释」规则（content-rules §3.1，SKILL 速查与自检同步）' '- Android 真机校正、demo 文案修复、Pages 发布 dist' '- 测试 48 项' > /tmp/notes.md
+            if gh release view v0.1.1 >/dev/null 2>&1; then
+              gh release edit v0.1.1 --notes-file /tmp/notes.md
+            else
+              gh release create v0.1.1 --verify-tag --title "v0.1.1" --notes-file /tmp/notes.md
+            fi
+            gh workflow run ci.yml --ref main
+            gh workflow run pages.yml --ref main
+          } > /tmp/publish.log 2>&1 || {
+            { echo '```'; tail -n 60 /tmp/publish.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
