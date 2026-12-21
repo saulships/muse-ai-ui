@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - CHANGELOG.md
+      - .github/workflows/apply-release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag and publish latest version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version=$(grep -m1 '^## \[[0-9]' CHANGELOG.md | sed -E 's/^## \[([^]]+)\].*/\1/')
+          tag="v${version}"
+          echo "version=$version tag=$tag"
+          if [ "$version" = "0.1.0" ]; then echo "skip baseline"; exit 0; fi
+          if gh release view "$tag" >/dev/null 2>&1; then echo "release exists"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" -m "$tag"
+          git push origin "refs/tags/$tag"
+          awk -v tag="$tag" 'BEGIN{p=0} /^## \[/{if(p) exit} /^## \[/{line=$0; sub(/^## \[[^]]+\] — /,"",line); print "## " tag " — " line; p=1; next} p{print}' CHANGELOG.md > /tmp/notes.md
+          gh release create "$tag" --verify-tag --title "$tag" --notes-file /tmp/notes.md
