@@ -67,6 +67,16 @@
 - 高度变量 `--hatch-tab-bar-height`：JS 在桌面写 `0px`，移动端留空回退到66px（比实际52多14px余量，就是胶囊与底栏之间那道缝）；输入层和页面滚动区底部留白都按这个变量算，底栏高度改了要同步改它。
 - 路由页（动态/点子/目标/文件库）底部留白：`pb-[calc(var(--hatch-tab-bar-height,66px)+env(safe-area-inset-bottom,0px))] md:pb-0`。
 
+### 6.1 Android 真机校正（2026-12-21，用户真机截图取色量高）
+
+Web 模拟与 Android App 本体有差异，做空间/移动页时以真机为准：
+
+- **底栏与背景无分界线**：底栏背景与页面同色（浅 `#fcfcfc`、深 `#181819`），不加 `border-top` 发丝线、不加顶部阴影，图标直接浮在背景上。
+- **输入/搜索胶囊是灰填充**：浅色 `#e9eaec`（背景 `#fcfcfc`），靠灰底区分，不用同色描边；高约 52px、左右边距约 16px、全圆角；深色用对应灰填充、无描边。
+- **胶囊与底栏连成整块实心**：从胶囊上方到视口底整块不透明背景（与页面同色同令牌、无边框无阴影），滚动正文在胶囊与底栏之间、胶囊两侧圆角外都不能透出；背衬上沿用约 24px 渐隐，正文滚到胶囊上方淡出，避免硬切横边显成「白底」。
+- **点击底栏无蓝框**：触摸/鼠标焦点不显示 outline，`-webkit-tap-highlight-color: transparent`；只保留键盘 `:focus-visible` 焦点环。全局 `:focus-visible` 蓝描边在触摸后残留是常见坑，须按输入方式抑制。
+- 验收报实际数值：胶囊填充色、高、边距、胶囊底到图标顶间距、页面/背衬/底栏三处色值一致，并附正文密集处滚动截图证明中间不透字。检查脚本查不了色值，只报脚本 0 error 不算验收。
+
 ## 7. 左抽屉（旁聊）与底部弹层
 
 两者都是 Radix Sheet，`data-slot="sheet-overlay"` 遮罩 `fixed inset-0 z-50 bg-fill-blur-ultrathin`，进出场 `animate-in fade-in-0` / `fade-out-0`（默认150ms）。内容 `z-50`，带 `shadow-blur-elevation-03`、`skeleton-surface-elevated`，支持 `motion-reduce:animate-none`。

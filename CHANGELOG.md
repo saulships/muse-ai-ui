@@ -12,6 +12,8 @@ All notable changes to this project are documented here. Versions use semantic v
 
 ### Added
 
+- `references/mobile.md` §6.1 Android 真机校正（2026-12-21 截图取色）：底栏与背景无分界线、输入/搜索胶囊灰填充 `#e9eaec` 高约 52px、胶囊与底栏整块实心背衬加渐隐防透字、点击底栏无蓝框（触摸焦点无 outline、tap 高亮透明），验收须报实际色值与几何数字。
+
 - `tests/test_self_check.py`：对 `assets/` 与 `index.html` 运行检查器并断言 error 与 warning 均为 0（带理由的行内豁免仍计入 `exempted`），防止自带样板再次偏离自身规则。
 
 ### Notes
