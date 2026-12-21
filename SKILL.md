@@ -35,7 +35,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - 圆角体系是「像素直写」：`rounded-N` = N px（4/6/8/10/12/16/18/20/22/24/28/32…），胶囊是 `rounded-full`。**不是** Tailwind 的 rem 圆角。
 - 间距基数 4px（`--spacing: 4px`），`h-9`=36、`h-11`=44、`h-12`=48、`size-6`=24、`size-7`=28、`size-8`=32、`size-9`=36、`size-10`=40、`size-14`=56。
 - 按钮：普通胶囊高 36px（`h-9 px-3.5 rounded-full text-subheadline-medium`），主提交高 44px（`h-11 w-full text-body-medium`），图标圆钮 24/28/32/36px（`size-6/7/8/9`）。悬停用 `brightness(.95)`、按下 `brightness(.90/.965)`，不改背景色。
-- 文案：按钮只写动作，默认单行不折行；中文2–6字、英文1–3词（硬上限8字/4词）；放不下先缩文案或把说明移到标题/辅助文字；只有显式 `.muse-btn--wrap` 才允许两行。
+- 文案：按钮只写动作，默认单行不折行；中文2–6字、英文1–3词（硬上限8字/4词）；放不下先缩文案或把说明移到标题/辅助文字；只有显式 `.muse-btn--wrap` 才允许两行。**不放无用小字注释**：删掉后用户仍能完成动作、理解状态或避免误操作的说明段、教程提示、脚注、常驻快捷键条一律不要；计数、元数据、图例、悬停信息、错误与确认文案保留（`references/content-rules.md` §3.1）。
 - 聊天气泡：四角 22px，并用 `min(22px, 60%)` 做「角帽」；用户气泡浅色 `#cbe5ff`、深色 `#0074e8`；助手气泡浅色 `#e9eaeb`、深色 `#1f1f20`（`--hatch-agent-bubble-bg`；旧令牌 `--chat-agent-bubble` 为 `#fff`/`#252628`，DOM 实际不取它）。用户气泡最大宽 78%（触屏）/ 86%，助手侧同量级。
 - 输入框（应用内）：胶囊 `rounded-32`，毛玻璃 `bg #ffffffc2 + backdrop-blur 36px`，阴影 elevation-1，内边距 `px-3 py-3`，正文 `15px/24px`，左右圆形按钮 `size-8`。
 - 字体：Web端 `ui-sans-serif, system-ui, sans-serif`，无自定义字体文件；**Windows桌面版**通过 `data-hatch-windows-host` 启用本地 `Optimistic AI VF`（weight 400 600/400 italic）与 `Optimistic Mono VF`（300 800），回退 `system-ui`/`ui-monospace`；字重仍 400/500/600。
@@ -62,7 +62,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 2. 选布局：桌面应用 → `references/app-layout.md`；Windows桌面应用 → `references/app-layout.md` + `references/windows-app.md`；移动端应用 → `references/mobile.md`；单页/落地页 → `references/landing.md`。
 3. 取组件规格：按 `references/components.md`（桌面）与 `references/mobile.md`（手机）的「类 → 数值」对照写成 CSS，或用 `assets/muse-kit.css` 现成类（`.muse-btn`、`.muse-bubble`、`.muse-composer`、`.muse-row`、`.muse-seg`、`.muse-dock`、`.muse-topbar`、`.muse-tabbar`、`.muse-composer-layer`、`.muse-sheet--left`、`.muse-sheet--bottom`、`.muse-listcell`…）；按钮默认单行，两行例外只用 `.muse-btn--wrap`，长文本/触屏命中区/屏幕阅读器文本可用 `.muse-truncate`、`.muse-clamp-2/4`、`.muse-hit-44`、`.muse-sr-only`。Web端用 `md`（≥768px）断点切换：宽处显示 Dock/侧栏/右面板，窄处显示顶栏/底栏/抽屉；**Windows桌面版不切移动布局**，用 `.muse-dock--windows`（78px）与标题栏留白变量。
 4. 动效：只从 `references/motion.md` 的时长/曲线表里选；进场用 `(0,0,.2,1)`，状态切换用 `(.4,0,.2,1)`，面板/路由过渡用 `cubic-bezier(.15,1,.4,1)` 100–200ms；Windows桌面版全屏遮罩/quick-search scrim 用150ms。
-5. 文案与溢出：按钮、标题、提示、报错、确认弹窗和空状态按 `references/content-rules.md`；按钮只写动作，默认单行，中文目标2–6字（硬上限8）、英文目标1–3词（硬上限4），禁止 `<br>`、自然折行和主 CTA 省略号截断。
+5. 文案与溢出：按钮、标题、提示、报错、确认弹窗和空状态按 `references/content-rules.md`；按钮只写动作，默认单行，中文目标2–6字（硬上限8）、英文目标1–3词（硬上限4），禁止 `<br>`、自然折行和主 CTA 省略号截断；不放无用小字注释，空状态只留一句结论与必要动作。
 6. 自动检查：运行 `python scripts/check_content_rules.py assets/ path/to/page.html`（Python 3.9+；退出码 0=通过、1=有 error、2=路径无效或无文件；`--json` 输出 schema 2.0），先清掉 error，再处理 warning；确需豁免时用同行 `<!-- muse-check-ignore: CODE | 理由 -->` / `/* muse-check-ignore: CODE | 理由 */`，不要往白名单加类名。
 7. 交付前过一遍自检清单；改过令牌后运行 `python scripts/sync_tokens.py --check`，改过组件 CSS 或令牌后运行 `python scripts/build_dist.py --check`，改了脚本后运行 `python -m unittest discover -s tests -v`。
 8. 可访问性与状态：按 `references/accessibility.md` 实现焦点陷阱、`aria-modal`、Esc 关闭与焦点归还、菜单 `aria-expanded`/方向键、聊天流 `role="log"` + `aria-busy` + 独立状态播报；按 `references/states.md` 补齐 loading/error/empty/长文案/RTL/减弱动效；不要在缺少令牌时自造数值。移动端上线前按 `references/mobile-device-checklist.md` 在 iOS Safari / Android Chrome 真机回填，未回填前不要把模拟结论写成真机实测。
@@ -75,6 +75,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - [ ] 按钮是 36 或 44 高，或 24/28/32/36 的圆钮；悬停是亮度变化，不是换色。
 - [ ] 按钮文案默认单行、无 `<br>` 或自然折行；中文≤6字（硬上限8）、英文≤3词（硬上限4）；放不下时先缩文案或把说明移出按钮。
 - [ ] 主 CTA 未被省略号截断；两行例外只加 `.muse-btn--wrap` 并用 `min-height` + 上下内边距，不固定高度硬裁。
+- [ ] 没有无用小字注释：区块顶部/底部无解释性段落、常驻教程、脚注或快捷键速查条；空状态只有一句结论加必要动作；计数、元数据、图例、悬停信息、错误与确认文案保留。
 - [ ] 仅图标按钮都有可访问名称（`aria-label` 或能解析到非空文本的 `aria-labelledby`，不再接受 `title` 兜底）；触屏命中区≥44×44px；`img` 有 `alt`。
 - [ ] 弹层 `role="dialog" aria-modal="true"` + `aria-labelledby`；打开焦点进入、Tab 循环、背景 `inert`、Esc 关闭、关闭后焦点归还触发器（嵌套逐层归还）；菜单触发器 `aria-expanded`/`aria-haspopup`，`↑/↓/Home/End/Enter/Esc` 可用。
 - [ ] 聊天流 `role="log"`；流式回复只加 `aria-busy`，用单独 `.muse-sr-only` 状态节点播报「生成中/完成」，不逐 token 刷屏；错误用 `role="alert"` 或状态节点且只播报一次。

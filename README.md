@@ -7,7 +7,7 @@
   <a href="https://saulships.github.io/muse-ai-ui/"><img alt="Live demo" src="https://img.shields.io/badge/demo-GitHub%20Pages-22c55e?style=flat-square"></a>
   <a href="SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-111827?style=flat-square"></a>
   <a href="references/windows-app.md#6-33-recheck"><img alt="Muse 6.33 key-diff review" src="https://img.shields.io/badge/Muse-6.33%20key--diff%20review-16a34a?style=flat-square"></a>
-  <a href="https://github.com/saulships/muse-ai-ui/releases/tag/v0.1.0"><img alt="Release v0.1.0" src="https://img.shields.io/badge/release-v0.1.0-f59e0b?style=flat-square"></a>
+  <a href="https://github.com/saulships/muse-ai-ui/releases/tag/v0.1.1"><img alt="Release v0.1.1" src="https://img.shields.io/badge/release-v0.1.1-f59e0b?style=flat-square"></a>
   <a href="#support-scope"><img alt="Platforms" src="https://img.shields.io/badge/platform-Desktop%20%2B%20Mobile-0ea5e9?style=flat-square"></a>
 </p>
 
@@ -128,10 +128,10 @@ Other skill-aware agents may use a different directory or trigger format; only C
 **Pinned CDN URL (do not use `@main` in production)**:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/saulships/muse-ai-ui@v0.1.0/dist/muse-ai-ui.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/saulships/muse-ai-ui@v0.1.1/dist/muse-ai-ui.min.css">
 ```
 
-Replace `v0.1.0` with a released tag when upgrading; see [`CHANGELOG.md`](CHANGELOG.md). The readable combined bundle is `dist/muse-ai-ui.css`.
+Replace `v0.1.1` with a released tag when upgrading; see [`CHANGELOG.md`](CHANGELOG.md). The readable combined bundle is `dist/muse-ai-ui.css`.
 
 **Or load the source layers separately**:
 
@@ -314,7 +314,7 @@ Implementation steps, native bridge fields and checklist: [`references/windows-a
 - **Additive by default**: new variants and new tokens are added in minor versions. Token values may be corrected when evidence changes (A/B-grade re-measurement or documented contradiction); value changes are noted in the changelog and reflected in evidence docs.
 - **Internal / unstable**: helper classes without the `.muse-` prefix, demo-only markup, `data-*` hooks used by demos, and exact HTML structure inside `assets/demo*.html` are not API and may change without notice.
 - **Generated files**: `assets/muse-tokens.css`, `dist/muse-ai-ui.css`, `dist/muse-ai-ui.min.css` and the marked token tables in the READMEs and `references/tokens.md` are generated. Do not edit them by hand; edit `tokens/tokens.json` or `assets/muse-kit.css` / `assets/muse-windows.css` and regenerate.
-- **Pin a tag**: use a release tag (`@v0.1.0`) for CDN or cloned production references, not `@main`.
+- **Pin a tag**: use a release tag (`@v0.1.1`) for CDN or cloned production references, not `@main`.
 
 ## Known boundaries
 

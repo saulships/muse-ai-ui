@@ -95,7 +95,7 @@ class DocsConsistencyTests(unittest.TestCase):
             self.assertIn("<!-- TOKENS:core:start", text, label)
             self.assertIn("<!-- TOKENS:core:end", text, label)
             self.assertIn("https://saulships.github.io/muse-ai-ui/", text, label)
-            self.assertIn("@v0.1.0", text, label)
+            self.assertIn("@v0.1.1", text, label)
             self.assertIn("NOTICE.md", text, label)
             self.assertIn("CONTRIBUTING.md", text, label)
             self.assertIn("CHANGELOG.md", text, label)
@@ -119,6 +119,8 @@ class DocsConsistencyTests(unittest.TestCase):
             self.assertIn(token, assets_notice)
         for token in ("Evidence and collection rules", "Redaction and privacy", "sync_tokens.py --check", "build_dist.py --check", "pull_request_template", "mobile-device-checklist"):
             self.assertIn(token, contributing)
+        self.assertIn("## [0.1.1]", changelog)
+        self.assertIn("v0.1.1", changelog)
         self.assertIn("## [0.1.0]", changelog)
         self.assertIn("v0.1.0", changelog)
 
@@ -214,6 +216,23 @@ class DocsConsistencyTests(unittest.TestCase):
         ):
             self.assertIn(group, text)
         self.assertNotIn("none 状态只靠颜色", text)
+
+    def test_content_rules_forbid_non_essential_helper_copy(self):
+        rules = (ROOT / "references" / "content-rules.md").read_text(encoding="utf-8")
+        for token in (
+            "小字注释：只留承载信息的部分",
+            "删掉这一行后，用户还能完成动作、理解状态或避免误操作吗",
+            "教程式操作提示",
+            "常驻快捷键速查条",
+            "悬停",
+            "确认弹窗",
+            "空状态只写一句结论加必要动作",
+        ):
+            self.assertIn(token, rules)
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("不放无用小字注释", skill)
+        self.assertIn("没有无用小字注释", skill)
+        self.assertIn("小字注释", (ROOT / "references" / "content-rules.md").read_text(encoding="utf-8"))
 
     def test_mobile_device_checklist_is_explicitly_untested_and_split_by_platform(self):
         text = (ROOT / "references" / "mobile-device-checklist.md").read_text(encoding="utf-8")

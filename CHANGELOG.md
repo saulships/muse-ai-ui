@@ -2,7 +2,12 @@
 
 All notable changes to this project are documented here. Versions use semantic versioning for the shipping API (`.muse-*` classes, CSS custom properties, reference docs and scripts); pre-1.0 minor versions may contain breaking changes. See the stability promise in `README.md`.
 
-## [Unreleased]
+## [0.1.1] — 2026-12-21
+
+### Added
+
+- `references/content-rules.md` §3.1 新增「小字注释：只留承载信息的部分」：删掉后用户仍能完成动作、理解状态或避免误操作的说明段、教程提示、脚注、常驻快捷键条一律不要；计数、元数据、图例、悬停信息、错误与确认文案保留。`SKILL.md` 速查、步骤与自检清单同步加入，`tests/test_docs_links.py` 加断言防回退。
+- `references/mobile.md` §6.1 Android 真机校正（2026-12-21 截图取色）：底栏与背景无分界线、输入/搜索胶囊灰填充 `#e9eaec` 高约 52px、胶囊与底栏整块实心背衬加渐隐防透字、点击底栏无蓝框（触摸焦点无 outline、tap 高亮透明），验收须报实际色值与几何数字。
 
 ### Fixed
 
@@ -10,15 +15,14 @@ All notable changes to this project are documented here. Versions use semantic v
 - `assets/demo.html`：「查看所有预定任务」是 Muse 实测原文案（见 `references/components.md`、`references/mobile.md`），改为同行带理由的 `muse-check-ignore` 豁免，不再以警告形式静默通过。
 - `.github/workflows/pages.yml`：Pages 站点同时发布 `dist/`，`https://saulships.github.io/muse-ai-ui/dist/muse-ai-ui.min.css` 不再返回 404。
 
-### Added
-
-- `references/mobile.md` §6.1 Android 真机校正（2026-12-21 截图取色）：底栏与背景无分界线、输入/搜索胶囊灰填充 `#e9eaec` 高约 52px、胶囊与底栏整块实心背衬加渐隐防透字、点击底栏无蓝框（触摸焦点无 outline、tap 高亮透明），验收须报实际色值与几何数字。
+### Added (tests)
 
 - `tests/test_self_check.py`：对 `assets/` 与 `index.html` 运行检查器并断言 error 与 warning 均为 0（带理由的行内豁免仍计入 `exempted`），防止自带样板再次偏离自身规则。
+- 版本引用统一到 `v0.1.1`：README 徽章、jsDelivr 固定 tag、画廊页与文档测试；全量测试 48 项。
 
 ### Notes
 
-- 标签 `v0.1.0` 仍指向迁移前的提交 `7153680`；`dist/` 内容未变，固定 tag 的 CDN 地址继续可用。下次发版时从 `main` 切 `v0.1.1`。
+- 标签 `v0.1.0` 继续可用；本次发布从 `main` 切 `v0.1.1`，`dist/` 内容未变。
 
 ## [0.1.0] — 2026-12-19
 

@@ -11,7 +11,7 @@
   <a href="https://saulships.github.io/muse-ai-ui/"><img alt="在线演示" src="https://img.shields.io/badge/demo-GitHub%20Pages-22c55e?style=flat-square"></a>
   <a href="SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-111827?style=flat-square"></a>
   <a href="references/windows-app.md#6-33-recheck"><img alt="Muse 6.33 关键差异复核" src="https://img.shields.io/badge/Muse-6.33%20key--diff%20review-22c55e?style=flat-square"></a>
-  <a href="https://github.com/saulships/muse-ai-ui/releases/tag/v0.1.0"><img alt="Release v0.1.0" src="https://img.shields.io/badge/release-v0.1.0-f59e0b?style=flat-square"></a>
+  <a href="https://github.com/saulships/muse-ai-ui/releases/tag/v0.1.1"><img alt="Release v0.1.1" src="https://img.shields.io/badge/release-v0.1.1-f59e0b?style=flat-square"></a>
   <a href="#覆盖范围"><img alt="Platforms" src="https://img.shields.io/badge/platform-Desktop%20%2B%20Mobile-0ea5e9?style=flat-square"></a>
   <a href="#核心令牌速览"><img alt="Themes" src="https://img.shields.io/badge/theme-Light%20%2F%20Dark-f59e0b?style=flat-square"></a>
 </p>
@@ -153,10 +153,10 @@ git clone https://github.com/saulships/muse-ai-ui.git ~/.claude/skills/muse-ai-u
 **带 tag 的 CDN 地址（生产环境不要用 `@main`）**：
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/saulships/muse-ai-ui@v0.1.0/dist/muse-ai-ui.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/saulships/muse-ai-ui@v0.1.1/dist/muse-ai-ui.min.css">
 ```
 
-升级时把 `v0.1.0` 换成新的发布 tag，历史见 [`CHANGELOG.md`](CHANGELOG.md)；未压缩的可读合并版为 `dist/muse-ai-ui.css`。
+升级时把 `v0.1.1` 换成新的发布 tag，历史见 [`CHANGELOG.md`](CHANGELOG.md)；未压缩的可读合并版为 `dist/muse-ai-ui.css`。
 
 **或按源文件分层引入**：
 
@@ -350,7 +350,7 @@ muse-ai-ui/
 - **默认只做增量**：新变体与新令牌进次版本；证据变化（A/B 级复测或已记录冲突）允许修正令牌数值，但会在变更记录和证据文档中注明。
 - **内部 / 不稳定部分**：非 `.muse-` 前缀的辅助类、仅样板使用的标记、样板 `data-*` 钩子以及 `assets/demo*.html` 内部的精确 DOM 结构不属于 API，可能随文档更新变化。
 - **生成文件**：`assets/muse-tokens.css`、`dist/muse-ai-ui.css`、`dist/muse-ai-ui.min.css` 以及中英文 README、`references/tokens.md` 中的令牌表均为生成产物，不要手改；改 `tokens/tokens.json` 或 `assets/muse-kit.css` / `assets/muse-windows.css` 后重新生成。
-- **固定 tag 引用**：CDN 或 clone 用于生产时使用发布 tag（如 `@v0.1.0`），不要用 `@main`。
+- **固定 tag 引用**：CDN 或 clone 用于生产时使用发布 tag（如 `@v0.1.1`），不要用 `@main`。
 
 ## 已知边界
 
